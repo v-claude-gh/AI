@@ -71,4 +71,4 @@ The test turned out to be easy: the contract is short and its clauses are explic
 
 - **Gemma 4 26B-A4B is the main model** (`ai_default_model`): the best Italian and the most accurate answers, a short and correct reasoning, and memory that leaves room for the desktop.
 - **Qwen3.5 9B stays for quick questions** and as a fast first pass on long documents: twice as fast, 1 GB of RAM, but less reliable on facts.
-- **Qwen3.6 35B-A3B brings nothing over Gemma** here: slower to read documents, more RAM, weaker Italian. It can be removed to free 22 GB of disk (`download: false`, then delete the file, see maintenance.md).
+- **Qwen3.6 35B-A3B brings nothing over Gemma** here: slower to read documents, more RAM, weaker Italian. Removed from the configuration.

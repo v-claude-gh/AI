@@ -44,7 +44,7 @@ Phase 1 candidates (`inventory/group_vars/all/main.yml`):
 
 | Model | Type | Role |
 | --- | --- | --- |
-| Qwen3.6 35B-A3B | MoE, ~3B active | candidate; no gain over Gemma in the benchmark |
+| Qwen3.6 35B-A3B | MoE, ~3B active | dropped after the benchmark: no gain over Gemma |
 | Gemma 4 26B-A4B | MoE, ~4B active | **main model** after the benchmark |
 | Qwen3.5 9B | dense | fast, entirely in VRAM: quick questions |
 

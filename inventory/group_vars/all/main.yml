@@ -43,25 +43,13 @@ ai_default_model: "gemma-4-26b-a4b"
 # free VRAM, and leaves the rest in RAM. No -ngl or --n-cpu-moe is needed
 # unless the benchmark shows that a manual value is faster.
 #
-# The three models below are the phase 1 candidates (docs/plan.md); the
-# benchmark results and the choice are in docs/benchmark.md. They take
-# about 45 GB of disk together; set download: false on the ones you do not
-# want. Repository names are checked on the first run: a wrong one fails with
-# the Hugging Face error.
+# The models chosen with the phase 1 benchmark (docs/benchmark.md): about
+# 23 GB of disk together. Qwen3.6 35B-A3B, also measured, was dropped: no
+# gain over Gemma for more RAM. Repository names are checked on each run: a
+# wrong one fails with the Hugging Face error.
 ai_models:
-  # Mixture of experts, 35B parameters with about 3B active
-  # per token. Most of the weights stay in RAM, the GPU holds attention, the
-  # KV cache and as many experts as fit.
-  - id: "qwen3.6-35b-a3b"
-    name: "Qwen3.6 35B-A3B"
-    hf_repo: "unsloth/Qwen3.6-35B-A3B-GGUF"
-    # Unsloth publishes only its dynamic "UD-" quantizations for this model.
-    quant: "UD-Q4_K_M"          # 22.1 GB
-    ctx_size: 32768
-    download: true
-
   # Main model (docs/benchmark.md): mixture of experts, about 4B active
-  # parameters; the best Italian of the three.
+  # parameters; the best Italian of the models measured.
   - id: "gemma-4-26b-a4b"
     name: "Gemma 4 26B-A4B"
     hf_repo: "unsloth/gemma-4-26B-A4B-it-GGUF"

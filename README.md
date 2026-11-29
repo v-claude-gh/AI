@@ -60,7 +60,7 @@ cd AI
 ansible-playbook site.yml -K
 ```
 
-`-K` asks for the sudo password, used only to install packages and add the user to the `render` and `video` groups. The first run builds llama.cpp (10 to 20 minutes) and downloads the models listed in `inventory/group_vars/all/main.yml` (about 45 GB for the three phase 1 candidates). If the run adds you to a group, log out and back in before starting the service.
+`-K` asks for the sudo password, used only to install packages and add the user to the `render` and `video` groups. The first run builds llama.cpp (10 to 20 minutes) and downloads the models listed in `inventory/group_vars/all/main.yml` (about 23 GB: Gemma 4 26B-A4B and Qwen3.5 9B). If the run adds you to a group, log out and back in before starting the service.
 
 Then check each part with [verify.md](verify.md).
 
