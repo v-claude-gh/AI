@@ -20,3 +20,4 @@ Old branches on the fork can stay; there is no need to delete them.
 - Pin versions with checksums (llama.cpp tag, llama-swap version and SHA-256, model SHA-256 from Hugging Face).
 - Keep `README.md`, `docs/walkthrough.md`, `docs/maintenance.md` and `verify.md` in step with the roles. Repository files are in English; user-facing messages of the `ai` command and the menu entries are in Italian.
 - The owner's computer is not reachable from the cloud session: test what can be tested in the container (Ubuntu 24.04), and give the owner the commands for the rest.
+- analizza: run `python3 -m unittest discover -s tests` (with the libraries of `analizza/requirements.txt` installed, so nothing is skipped) and ansible-lint before pushing. Its Python dependencies must be pinned with hashes in `analizza/requirements.txt`; the report and messages are in Italian, the code and docs in English.

@@ -1,6 +1,6 @@
 # AI
 
-Local AI on a desktop computer, entirely open source: a private chat and, next, a tool that reads contracts, terms of service and documentation and points out the clauses that matter, quoting them word for word.
+Local AI on a desktop computer, entirely open source: a private chat, and `analizza`, a tool that reads contracts, terms of service and privacy policies and points out the clauses that matter, quoting them word for word.
 
 The computer is an everyday workstation (Zorin OS 18, Ryzen 5 3600XT, 32 GB of RAM, Radeon RX 5700 XT with 8 GB of VRAM): the models run only when asked for and give the memory back when they are no longer used. Nothing leaves the computer except the model downloads.
 
@@ -37,10 +37,14 @@ Everything is installed in the home directory by an Ansible playbook; root is us
 │   ├── llama_cpp/                    # build llama.cpp with Vulkan at a pinned release (tag: llama-cpp)
 │   ├── models/                       # download the GGUF models, checked by SHA-256 (tag: models)
 │   ├── llama_swap/                   # llama-swap binary, configuration, systemd user service (tag: llama-swap)
-│   └── launcher/                     # the "ai" command and the menu entries (tag: launcher)
+│   ├── launcher/                     # the "ai" command and the menu entries (tag: launcher)
+│   └── analizza/                     # the contract reader: libraries, headless Chromium, command (tag: analizza)
+├── analizza/                         # the contract reader (Python)
+├── tests/                            # tests of analizza
 ├── docs/
 │   ├── plan.md                       # goals, choices, phases
 │   ├── benchmark.md                  # how the models are measured, results
+│   ├── analizza.md                   # the contract reader: usage, how it works
 │   ├── walkthrough.md                # every role, task by task
 │   └── maintenance.md                # updates, models, troubleshooting, removal
 ├── bench/                            # benchmark inputs: sample contract, expected clauses
@@ -78,6 +82,14 @@ Then check each part with [verify.md](verify.md).
 
 The applications menu has **AI locale** (`ai chat`) and **AI locale: spegni** (`ai off`).
 
+To read a contract or terms of service:
+
+```bash
+analizza https://example.com/terms        # or a PDF, HTML or text file
+```
+
+The report (in Italian, every quote checked against the document) is written in the current directory; see [docs/analizza.md](docs/analizza.md).
+
 Other programs can use the OpenAI-compatible API at `http://127.0.0.1:8080/v1`, with the model id as `model`.
 
 ## Documentation
@@ -87,7 +99,8 @@ Other programs can use the OpenAI-compatible API at `http://127.0.0.1:8080/v1`, 
 - [docs/maintenance.md](docs/maintenance.md): updating llama.cpp and llama-swap, adding or removing models, troubleshooting, removal.
 - [verify.md](verify.md): commands to check each part.
 - [docs/benchmark.md](docs/benchmark.md): how the models are measured and compared, and the results.
+- [docs/analizza.md](docs/analizza.md): the contract reader: usage, how it works, how to read the report.
 
 ## License
 
-[GPL-3.0](LICENSE). llama.cpp and llama-swap, downloaded by the playbook, are MIT; each model has its own license, shown on its Hugging Face page.
+[GPL-3.0](LICENSE). llama.cpp and llama-swap, downloaded by the playbook, are MIT; analizza's libraries are Apache-2.0, BSD, MIT and MPL-2.0 (`analizza/requirements.txt`); each model has its own license, shown on its Hugging Face page.

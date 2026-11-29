@@ -89,6 +89,16 @@ The `.part` file grows; when the model is verified it becomes `<name>.gguf` with
 
 To force a model to be checked again, delete its `.sha256` file: the next run hashes it, and downloads it again if it does not match.
 
+## Update analizza's libraries
+
+The versions and hashes are in `analizza/requirements.txt`, generated from `analizza/requirements.in` (the direct dependencies). To update:
+
+1. change the versions in `requirements.in`;
+2. regenerate the file with hashes, e.g. with [uv](https://github.com/astral-sh/uv) (`uv pip compile analizza/requirements.in --generate-hashes --python-version 3.12 -o analizza/requirements.txt`) or pip-tools (`pip-compile --generate-hashes`);
+3. `ansible-playbook site.yml -K --tags analizza`, then run the tests (`~/.local/opt/analizza/venv/bin/python -m unittest discover -s tests`) and one real analysis.
+
+A new Playwright version wants its own Chromium build: the role downloads it next to the old one, which can then be deleted from `~/.local/opt/analizza/browsers/`.
+
 ## Change port or idle time
 
 `ai_listen_port` and `ai_model_ttl` in `inventory/group_vars/all/main.yml`, then:
@@ -108,6 +118,9 @@ ansible-playbook site.yml --tags llama-swap,launcher
 | `vulkaninfo` shows only `llvmpipe` | Mesa driver missing or broken: `sudo apt install --reinstall mesa-vulkan-drivers`, reboot |
 | Permission denied on `/dev/dri/renderD128` | log out and back in after the playbook added you to `render`/`video`; check with `groups` |
 | The playbook stops at "exactly one file" | the repository has none or several files for that quantization: copy the exact path from the message into `file:` |
+| analizza: "il PDF non contiene testo" | the PDF is a scan: there is no OCR; copy the text from another source |
+| analizza: the report finds little and the `.testo.md` file is short or a cookie/login page | the page needs a login or hides the text behind a consent wall: save the page from the browser (Ctrl+S, HTML) or copy its text to a file and analyse that |
+| analizza: "llama-swap non risponde" | `ai on`, then `ai logs` |
 | systemd errors in the playbook ("Failed to connect to bus") | run the playbook from the desktop session (or a login of the same user), not with `sudo` and not from a `su` shell |
 
 ## Remove everything
@@ -115,9 +128,9 @@ ansible-playbook site.yml --tags llama-swap,launcher
 ```bash
 ai off
 systemctl --user disable llama-swap
-rm -f ~/.config/systemd/user/llama-swap.service ~/.local/bin/{ai,llama-swap,llama-server,llama-bench,llama-cli} \
+rm -f ~/.config/systemd/user/llama-swap.service ~/.local/bin/{ai,analizza,llama-swap,llama-server,llama-bench,llama-cli} \
       ~/.local/share/applications/ai-{chat,stop}.desktop
-rm -rf ~/.config/ai ~/.local/opt/llama.cpp ~/.local/opt/llama-swap ~/.local/src/llama.cpp-*
+rm -rf ~/.config/ai ~/.local/opt/llama.cpp ~/.local/opt/llama-swap ~/.local/opt/analizza ~/.local/src/llama.cpp-*
 rm -rf ~/.local/share/ai          # the models: tens of GB
 systemctl --user daemon-reload
 ```

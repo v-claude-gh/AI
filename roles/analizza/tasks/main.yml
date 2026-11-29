@@ -1,0 +1,50 @@
+---
+- name: Install Python's venv module
+  ansible.builtin.apt:
+    name: python3-venv
+    state: present
+  become: true
+
+- name: Create the analizza directory
+  ansible.builtin.file:
+    path: "{{ analizza_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Create the virtual environment
+  ansible.builtin.command:
+    cmd: python3 -m venv {{ analizza_venv }}
+    creates: "{{ analizza_venv }}/bin/python"
+
+# --require-hashes: every package, dependencies included, must match the
+# SHA-256 recorded in requirements.txt.
+- name: Install the Python libraries (pinned, hash-checked)
+  ansible.builtin.pip:
+    requirements: "{{ playbook_dir }}/analizza/requirements.txt"
+    virtualenv: "{{ analizza_venv }}"
+    extra_args: --require-hashes
+
+- name: Install the system libraries of headless Chromium
+  ansible.builtin.command:
+    cmd: "{{ analizza_venv }}/bin/playwright install-deps chromium-headless-shell"
+  become: true
+  register: analizza_browser_deps
+  # apt's summary line: "N newly installed"; no apt run means nothing to do.
+  changed_when: >-
+    'newly installed' in analizza_browser_deps.stdout
+    and ' 0 newly installed' not in analizza_browser_deps.stdout
+  when: analizza_browser | bool
+
+- name: Download headless Chromium
+  ansible.builtin.command:
+    cmd: "{{ analizza_venv }}/bin/playwright install chromium-headless-shell"
+    creates: "{{ analizza_browsers_dir }}/chromium_headless_shell-*"
+  environment:
+    PLAYWRIGHT_BROWSERS_PATH: "{{ analizza_browsers_dir }}"
+  when: analizza_browser | bool
+
+- name: Install the analizza command
+  ansible.builtin.template:
+    src: analizza.sh.j2
+    dest: "{{ ai_bin_dir }}/analizza"
+    mode: "0755"

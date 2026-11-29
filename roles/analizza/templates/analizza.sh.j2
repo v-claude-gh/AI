@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# {{ ansible_managed }}
+# analizza: read a contract or terms of service with the local model.
+#   analizza <URL | file.pdf | file.html | file.txt> [--model ID] [--out FILE]
+# Starts llama-swap if needed. Help: analizza --help; guide: docs/analizza.md
+set -euo pipefail
+
+# The code is run from the repository checkout the playbook ran from: after a
+# "git pull" the new version is used at once. If the checkout moves, run the
+# playbook again from the new place.
+export PYTHONPATH={{ playbook_dir | quote }}
+export ANALIZZA_MODEL={{ ai_default_model | quote }}
+export ANALIZZA_URL="http://{{ ai_listen_host }}:{{ ai_listen_port }}"
+{% if analizza_browser | bool %}
+export PLAYWRIGHT_BROWSERS_PATH={{ analizza_browsers_dir | quote }}
+{% endif %}
+
+"{{ ai_bin_dir }}/ai" on >/dev/null
+exec {{ analizza_venv | quote }}/bin/python -m analizza "$@"

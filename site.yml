@@ -13,7 +13,7 @@
 #   ansible-playbook site.yml -K --tags llama-cpp
 #   ansible-playbook site.yml --tags models      (no sudo needed)
 #
-# Tags: gpu, llama-cpp, models, llama-swap, launcher
+# Tags: gpu, llama-cpp, models, llama-swap, launcher, analizza
 # ==============================================================================
 
 - name: Configure the local AI workstation
@@ -75,3 +75,5 @@
       tags: [llama-swap]
     - role: launcher
       tags: [launcher]
+    - role: analizza
+      tags: [analizza]

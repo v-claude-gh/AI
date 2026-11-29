@@ -107,3 +107,24 @@ ai status
 - `ai chat` opens the browser on the chat of the default model; the first message loads the model.
 - `ai ui` opens the llama-swap page (models, logs, playground).
 - The applications menu has **AI locale** and **AI locale: spegni**.
+
+## 9. analizza
+
+```bash
+~/.local/opt/analizza/venv/bin/python -m unittest discover -s tests
+```
+
+All tests pass, none skipped except the browser test (it needs `ANALIZZA_CHROMIUM`). Then a real analysis of the benchmark contract, which has 13 planted unfavourable clauses (`bench/expected.json`):
+
+```bash
+cd /tmp && analizza ~/Documents/AI/bench/contract-it.md --out prova.md
+```
+
+The report `/tmp/prova.md` lists the clauses by category, almost all with "Citazione verificata nel testo"; `prova.testo.md` holds the text. Then a web page, e.g. the terms of a service you use:
+
+```bash
+analizza https://<terms page> --out /tmp/web.md
+```
+
+If `/tmp/web.testo.md` is the page's text (not a cookie banner or a login form), extraction works; the progress line says `(web (browser))` when the page needed the headless browser.
+

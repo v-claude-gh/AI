@@ -64,6 +64,8 @@ The choice is made on measurements, not on reviews.
 
 ### Phase 2: the analysis tool
 
+**Done**: `analizza`, see [analizza.md](analizza.md).
+
 A Python command-line tool in this repository, using the same llama-swap endpoint:
 
 1. **Input**: URL (with a headless browser for pages built by JavaScript), PDF, text file. OCR for scanned PDFs only if it turns out to be needed.

@@ -1,0 +1,13 @@
+---
+# analizza, the contract and terms-of-service reader (docs/analizza.md).
+# The code runs from this repository checkout; its Python libraries are
+# installed in a virtual environment, pinned with hashes in
+# analizza/requirements.txt.
+analizza_dir: "{{ ai_opt_dir }}/analizza"
+analizza_venv: "{{ analizza_dir }}/venv"
+
+# Headless Chromium (Playwright) for web pages that show their text only
+# through JavaScript: about 300 MB with its system libraries. false: such
+# pages are read without it, and may come out empty.
+analizza_browser: true
+analizza_browsers_dir: "{{ analizza_dir }}/browsers"

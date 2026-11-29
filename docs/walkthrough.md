@@ -67,3 +67,17 @@ llama-swap itself uses a few MB and no VRAM. A model is loaded on the first requ
 | --- | --- |
 | Install the ai command | `~/.local/bin/ai`: `on`, `off`, `status`, `chat [model]`, `ui`, `models`, `unload`, `logs`. `chat` starts the service if needed and opens `http://127.0.0.1:8080/upstream/<model>/`, the chat page of that model's `llama-server`; the first request loads the model. |
 | Install the desktop launchers | **AI locale** (`ai chat`) and **AI locale: spegni** (`ai off`) in the applications menu. |
+
+## analizza (tag `analizza`)
+
+The contract reader ([analizza.md](analizza.md)). Its code runs from this repository checkout, so a `git pull` updates it; only its libraries are installed.
+
+| Task | What and why |
+| --- | --- |
+| Install Python's venv module | `python3-venv`, not installed by default on Zorin/Ubuntu. |
+| Create the virtual environment | `~/.local/opt/analizza/venv`: the libraries stay out of the system Python. |
+| Install the Python libraries | from `analizza/requirements.txt` with `--require-hashes`: trafilatura (web text extraction), pypdf (PDF text), Playwright (headless browser) and their dependencies, each pinned to a version and its SHA-256. |
+| Install the system libraries of headless Chromium | `playwright install-deps`, as root: the few libraries Chromium needs that a desktop may lack (most are already there). |
+| Download headless Chromium | `playwright install chromium-headless-shell` into `~/.local/opt/analizza/browsers`, about 100 MB, for pages built by JavaScript. Both browser tasks are skipped with `analizza_browser: false`. |
+| Install the analizza command | `~/.local/bin/analizza`: sets the repository path, the default model (`ai_default_model`) and the llama-swap address, starts llama-swap (`ai on`) and runs the tool. If the repository checkout moves, run the playbook again from the new place. |
+
